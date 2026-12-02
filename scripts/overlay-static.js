@@ -9,6 +9,7 @@ const dst = path.resolve('dist');
 function copyDir(from, to) {
   fs.mkdirSync(to, { recursive: true });
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    if (entry.name.endsWith(".bak")) continue;
     const s = path.join(from, entry.name);
     const d = path.join(to, entry.name);
     if (entry.isDirectory()) copyDir(s, d);

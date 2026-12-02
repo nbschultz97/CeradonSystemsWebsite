@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const commercial=fs.readFileSync('dist/intelligent-systems.html','utf8');
+const architect=fs.readFileSync('dist/architect.html','utf8');
+assert(commercial.includes('https://calendly.com/noah-ceradonsystems/30min'));
+assert(!commercial.includes('Schultz'));
+assert(!commercial.includes('KESTREL release'));
+assert(architect.includes('<video controls'));
+assert(!architect.includes('data-lazy'));
+assert(!architect.includes('class="capture"'));
+assert(!architect.includes(' reveal'));
+assert(!fs.readdirSync('dist').some(x=>x.endsWith('.bak')));
+console.log('Commercial booking/privacy and ARCHITECT media regressions passed');
