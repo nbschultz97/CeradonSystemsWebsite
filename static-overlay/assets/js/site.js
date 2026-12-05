@@ -111,6 +111,13 @@
   var sel = d.querySelector('select[name=topic]');
   if (topic && sel) { [].forEach.call(sel.options, function (o) { if (o.value === topic) sel.value = topic; }); }
 
+  // Training-evaluation intent: guide an inquiry without inventing customer details.
+  var intent = new URLSearchParams(location.search).get('intent');
+  var message = d.querySelector('textarea[name=message]');
+  if (topic === 'kestrel' && intent === 'training-evaluation' && message && !message.value) {
+    message.value = 'I would like to discuss a KESTREL training evaluation.\n\nOrganisation / team:\nTraining objective:\nTraining location or terrain:\nController and PC setup:\nNumber of users:\nTimeline:';
+  }
+
   // Contact form: post to the existing Formspree endpoint without leaving the page.
   // Forms (contact, signup, feedback): post in place and report the result.
   if (window.fetch) {
